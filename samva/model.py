@@ -1,7 +1,7 @@
 import tensorflow as tf
 import samva.config as cfg
 
-def get_model():
+def get_model() -> tf.keras.Model:
     model = tf.keras.Sequential([
         tf.keras.layers.Input(shape=(cfg.IMG_WIDTH, cfg.IMG_HEIGHT, 3)),
         tf.keras.layers.Conv2D(32, (3, 3), activation="relu"),
@@ -18,3 +18,8 @@ def get_model():
     )
 
     return model
+
+def get_saved_model() ->tf.keras.Model | None:
+    if not cfg.SAVED_MODEL_PATH.exists():
+        return None
+    return tf.keras.models.load_model(cfg.SAVED_MODEL_PATH)

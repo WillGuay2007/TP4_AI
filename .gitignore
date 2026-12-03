@@ -3,7 +3,6 @@
 __pycache__/
 *.pyc
 
-*.keras
 *.h5
 
 .mypy_cache/
@@ -11,6 +10,7 @@ __pycache__/
 .pytest_cache/
 .coverage
 htmlcov/
+server.log
 
 .idea/
 .vscode/
